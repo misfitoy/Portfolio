@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Death Note</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Orbitron:wght@400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Roboto:ital,wght@0,100..900;1,100..900&family=UnifrakturMaguntia&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="deathnote.css">
+    <!-- Importing Google Fonts for Gothic / Notebook look -->
+    <link href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Cinzel:wght@700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="notebook">
+        <!-- LEFT PAGE -->
+        <section class="left-page">
+            <h2>FUNCTION</h2>
+            <p>The artifact known as the Death Note, is a tool primarily used by Shinigami to end human life and extend
+                their own existences.</p>
+            <p>It possesses the supernatural ability to kill any human whose name is written within its pages, provided
+                the writer has their face in mind.</p>
+            <p>Ownership can be transferred, but a human who uses the note can neither go to <strong>Heaven</strong> nor
+                <strong>Hell</strong>.</p>
+        </section>
+
+        <!-- RIGHT PAGE -->
+        <section class="right-page">
+            <h2>THE RULES</h2>
+            <ul class="rules-list">
+                <li>The human whose name is written in this note shall die.</li>
+                <li>This note will not take effect unless the writer has the person's face in mind, so people with the same name are not harmed.</li>
+                <li>If the cause of death is written within 40 seconds, it will happen.</li>
+                <li>If not specified, the person will die of a heart attack.</li>
+            </ul>
+            <div class="write-section">
+                <input type="text" id="nameInput" placeholder="Type a name & hit Enter..." autocomplete="off">
+                <ul id="writtenNames" class="names-list"></ul>
+            </div>
+        </section>
+    </main>
+<script src="deathnote.js"></script>
+</body>
+
+</html>

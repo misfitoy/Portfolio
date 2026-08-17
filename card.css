@@ -1,0 +1,77 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Fixed: Changed .body to body tag */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+    font-family: sans-serif;
+    /* Added for clean typography */
+}
+
+.card-container {
+    perspective: 1000px;
+}
+
+.card {
+    width: 300px;
+    height: 200px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+    cursor: pointer;
+}
+
+/* Fixed: Target .card on hover, not .card-container */
+.card-container:hover .card {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    backface-visibility: hidden;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* Fixed: Added complete box-shadow syntax */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.front {
+    background: linear-gradient(135deg, #111, #333);
+}
+
+.back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, #222, #555);
+}
+
+.card h2 {
+    margin-bottom: 14px;
+    font-size: 24px;
+    text-transform: capitalize;
+}
+
+.card p {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Fixed: Added valid opacity value to hover shadow */
+.card:hover {
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+}

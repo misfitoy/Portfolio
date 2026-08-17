@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Web Developer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="particle-wave-container"></div>
+
+    <!-- Main Navigation -->
+    <header class="navbar">
+        <div class="logo">SAINTS</div>
+        <nav>
+            <a href="#hero" data-i18n="navHome">Home</a>
+            <a href="#projects" data-i18n="navWork">Work</a>
+            <a href="#skills" data-i18n="navSkills">Skills</a>
+            <a href="#contact" data-i18n="navContact">Contact</a>
+        </nav>
+
+        <div class="lang-switcher">
+            <select id="langSelect" aria-label="Select Language">
+                <option value="en" selected>🇬🇧 EN</option>
+                <option value="fr">🇫🇷 FR</option>
+                <option value="es">🇪🇸 ES</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- COMBINED HERO & ABOUT SECTION -->
+    <section id="hero" class="hero-section">
+        <div class="hero-card">
+            <div class="hero-badge" data-i18n="heroBadge">Creative Web Developer</div>
+
+            <h1><span data-i18n="heroGreeting">Hey, I'm</span> <span class="highlight">Eze Joel Chukwudi</span></h1>
+            <p class="subtitle" data-i18n="heroSubtitle">Interactive UI experiences, 3D web animations, and modern
+                front-end design.</p>
+
+            <p class="hero-bio" data-i18n="heroBio">
+                I build high-performance web applications and sleek digital experiences. Focused on mastering front-end
+                technologies—from responsive HTML & CSS layouts to dynamic JavaScript and 3D web environments.
+            </p>
+
+            <!-- Personal Stats Row -->
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <span class="stat-number">2+</span>
+                    <span class="stat-label" data-i18n="statYears">Years Coding</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">10+</span>
+                    <span class="stat-label" data-i18n="statProjects">Projects Built</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label" data-i18n="statFocus">Focus & Passion</span>
+                </div>
+            </div>
+
+            <!-- Call to Action Buttons -->
+            <div class="hero-buttons">
+                <a href="#projects" class="btn primary-btn" data-i18n="btnWork">View My Work</a>
+                <a href="#contact" class="btn secondary-btn" data-i18n="btnConnect">Let's Connect</a>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- Skills Section -->
+        <section id="skills" class="skills-section">
+            <h2 class="section-title" data-i18n="skillsTitle">Tech Stack</h2>
+            <div class="skills-grid">
+                <div class="skill-card">HTML5</div>
+                <div class="skill-card">CSS3 / Flexbox / Grid</div>
+                <div class="skill-card">JavaScript (ES6+)</div>
+                <div class="skill-card">3D CSS & WebGL</div>
+                <div class="skill-card">Responsive Design</div>
+                <div class="skill-card">Git / GitHub</div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <h2 class="section-title" data-i18n="contactTitle">Get In Touch</h2>
+            <p data-i18n="contactSubtitle">Interested in collaborating on a web project or UI animation?</p>
+            <div class="contact-links">
+                <a href="mailto:your-email@example.com" class="btn primary-btn" data-i18n="btnEmail">Send Email</a>
+                <a href="https://github.com/misfitoy" target="_blank" class="btn secondary-btn">GitHub</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 SAINTS. <span data-i18n="footerText">Built with passion & precision.</span></p>
+    </footer>
+
+    <!-- Three.js CDN Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>

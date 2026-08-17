@@ -1,0 +1,468 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #08080a;
+    color: aliceblue;
+    font-family: Chakra Petch, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow-x: hidden;
+    scrollbar-color:#e9b4d2;
+    scrollbar-width: auto;
+}
+
+/* =========================================
+   Minimalist Fast Preloader
+   ========================================= */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #08080a;
+    z-index: 9999;
+    /* Sits on top until loaded */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#preloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    font-family: system-ui, sans-serif;
+}
+
+.loader-title {
+    color: #00f2fe;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.progress-bar {
+    width: 220px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #00f2fe;
+    transition: width 0.1s linear;
+}
+
+#percent-count {
+    color: rgba(240, 248, 255, 0.6);
+    font-size: 0.85rem;
+    font-family: monospace;
+}
+
+/* =========================================
+   1. Unicorn Studio WebGL Canvas
+   ========================================= */
+#unicorn-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+/* =========================================
+   2. Page Layout & Content Layers
+   ========================================= */
+#hero,
+#projects,
+#contact {
+    position: relative;
+    z-index: 2;
+    background: transparent;
+}
+
+/* Let mouse movements pass through structural containers to hit the 3D background */
+.hero-content,
+.container {
+    pointer-events: none;
+}
+
+/* Keep interactive controls clickable */
+.btn-primary,
+button,
+a,
+.project-card,
+.tech-tag {
+    pointer-events: auto;
+}
+
+/* Parent container padding keeps text aligned cleanly */
+.hero-content {
+    padding: 100px 20px 40px 20px;
+    max-width: 900px;
+}
+
+.hero-title {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    font-size: 2.8rem;
+}
+
+.hero-subtitle {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: rgba(240, 248, 255, 0.8);
+}
+
+/* Hero Stats Grid */
+.hero-stats {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item h3 {
+    color: #00f2fe;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.stat-item p {
+    color: rgba(240, 248, 255, 0.6);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    width: 200px;
+    height: 60px;
+    background-color: #00f2fe;
+    color: #08080a;
+    border: none;
+    cursor: pointer;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #c5a3ff;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   3. Tech Stack Section
+   ========================================= */
+#tech-stack {
+    position: relative;
+    z-index: 2;
+    padding: 60px 10%;
+    /* background-color:rgba(18, 73, 76, 0.968); */
+    backdrop-filter: blur(8px);
+    color: aliceblue;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tech-label {
+    color: aliceblue;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.tech-tag {
+    background: rgba(0, 242, 254, 0.15);
+    color: #00f2fe;
+    border: 1px solid #00f2fe;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.tech-tag:hover {
+    background: #00f2fe;
+    color: #08080a;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   4. Featured Projects Section
+   ========================================= */
+#projects {
+    padding: 100px 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.section-title {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.project-card {
+    color: aliceblue;
+    background-color: #111116;
+    border: 1px solid #00f2fe;
+    border-radius: 16px;
+    padding: 30px;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 242, 254, 0.15);
+}
+
+.project-type {
+    color: #00f2fe;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.project-card h3 {
+    font-size: 1.4rem;
+    margin: 10px 0 15px 0;
+}
+
+.project-desc {
+    color: rgba(240, 248, 255, 0.7);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.card-tags {
+    display: flex;
+    gap: 10px;
+}
+
+.card-tags span {
+    font-size: 0.8rem;
+    color: #00f2fe;
+    background: rgba(0, 242, 254, 0.08);
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.contact-desc {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    color: rgba(240, 248, 255, 0.8);
+}
+
+/* =========================================
+   Responsive Interactive Buttons
+   ========================================= */
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 180px;
+    height: 54px;
+    padding: 0 28px;
+    background-color: #00f2fe;
+    color: #08080a;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+
+    /* Smooth interaction transitions */
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+    /* Mobile touch optimization */
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    pointer-events: auto;
+}
+
+/* Hover State (Desktop) */
+.btn-primary:hover {
+    background-color: #c5a3ff;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(197, 163, 255, 0.3);
+}
+
+/* Active State (Click or Tap) */
+.btn-primary:active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 0 5px 10px rgba(197, 163, 255, 0.2);
+}
+
+/* Keyboard Focus Accessibility */
+.btn-primary:focus-visible {
+    outline: 2px solid #00f2fe;
+    outline-offset: 4px;
+}
+
+/* Mobile Screen Adaptations */
+@media (max-width: 600px) {
+    .btn-primary {
+        width: 100%;
+        /* Full width buttons on small phone screens */
+        max-width: 320px;
+        height: 50px;
+        font-size: 0.95rem;
+    }
+}
+
+.text-signature {
+    font-family: 'Caveat', cursive;
+    font-size: 2.2rem;
+    color: #00f2fe;
+    letter-spacing: 2px;
+    margin-top: 15px;
+    user-select: none;
+}
+
+/* =========================================
+   Section Wrapper for the 3D Card
+   ========================================= */
+#featured-card-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    /* Gives space above and below the card */
+    position: relative;
+    z-index: 1;
+    /* Keeps it above your fixed 3D/video background */
+}
+
+/* =========================================
+   3D Flip Card Styles
+   ========================================= */
+.card-container {
+    perspective: 1000px;
+}
+
+/* =========================================
+   Grid / Flex Layout for Multiple Cards
+   ========================================= */
+.cards-wrapper {
+    display: flex;
+    justify-content: center;
+    /* Centers cards horizontally */
+    align-items: center;
+    /* Aligns them vertically */
+    gap: 30px;
+    /* Space between the cards */
+    flex-wrap: wrap;
+    /* Stacks them vertically on small screens/phones */
+    padding: 40px 20px;
+}
+
+.card {
+    width: 300px;
+    height: 200px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+    cursor: pointer;
+}
+
+/* Flip trigger on hover */
+.card-container:hover .card {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    backface-visibility: hidden;
+    /* Prevents back showing through front */
+    -webkit-backface-visibility: hidden;
+    /* Safari support */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.front {
+    background: linear-gradient(135deg, #111, #333);
+}
+
+.back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, #222, #555);
+}
+
+.card h2 {
+    margin-bottom: 14px;
+    font-size: 24px;
+    text-transform: capitalize;
+}
+
+.card p {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.card:hover {
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+}

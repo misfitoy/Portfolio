@@ -1,0 +1,295 @@
+*{
+    padding: 0;margin: 0;box-sizing: border-box;
+    font-family: UnifrakturMaguntia;
+  
+    
+    
+}
+
+body{
+    background: radial-gradient(circle at center, #1a1a24 0%, #050508 70%, #000000 100%);
+    height: 100vh;
+        display: flex;
+        perspective: 1200px;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+       
+        
+}
+h2{
+    font-family: cinzel;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+p,li {
+    font-family: 'Covered By Your Grace', cursive;
+    font-size: 1.4rem;
+  
+    
+    line-height: 1.6;
+    color: #d1d1d1;
+    
+}
+
+
+.notebook {
+    display: flex;
+    width: 850px;
+    min-height: 520px;
+    background-color: #111111;
+    border-radius: 6px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 15px rgba(255, 255, 255, 0.05);
+    border: 1px solid #222222;
+    position: relative;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    transform-style: preserve-3d;
+}
+
+.notebook:hover {
+   
+    
+    transform: translateY(-8px) rotateX(4deg) rotateY(-2deg);
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.95),
+        0 0 25px rgba(230, 43, 30, 0.25);
+   
+        
+}
+
+
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2a0808;
+    border-radius: 4px;
+    border: 1px solid #e62b1e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #e62b1e;
+    box-shadow: 0 0 10px #e62b1e;
+}
+
+
+
+.left-page,
+.right-page {
+    width: 50%;
+    padding: 40px 35px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.left-page {
+    border-right: 2px solid #0a0a0a;
+   
+    
+    background: linear-gradient(to right, #121212 0%, #181818 90%, #0d0d0d 100%);
+    border-radius: 6px 0 0 6px;
+}
+
+
+
+.right-page {
+    background: linear-gradient(to left, #121212 0%, #181818 90%, #0d0d0d 100%);
+    border-radius: 0 6px 6px 0;
+}
+
+
+
+h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #380805;
+    text-shadow: 0 0 8px rgba(69, 9, 5, 0.6);
+}
+
+
+
+
+p,
+.rules-list li {
+    font-family: 'Covered By Your Grace', cursive;
+    font-size: 1.35rem;
+    line-height: 1.6;
+    color: #d1d1d1;
+    margin-bottom: 15px;
+}
+
+.rules-list {
+    padding-left: 20px;
+    list-style: none;
+}
+
+.rules-list li {
+    margin-bottom: 12px;
+}
+
+strong {
+    color: #e62b1e;
+   
+    
+    font-weight: normal;
+}
+
+.notebook::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: #e62b1e;
+    box-shadow: 0 0 10px #e62b1e, 0 0 20px #e62b1e;
+    transform: translateX(-50%);
+    opacity: 0.6;
+}
+
+
+.write-section {
+    margin-top: 20px;
+    border-top: 1px dashed #333;
+    padding-top: 15px;
+}
+
+#nameInput {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #e62b1e;
+    color: #fff;
+    font-family: 'Covered By Your Grace', cursive;
+    font-size: 1.4rem;
+    padding: 5px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+#nameInput::placeholder {
+    color: #555;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+}
+
+#nameInput:focus {
+    border-bottom: 1px solid #ff4d4d;
+    box-shadow: 0 4px 10px rgba(230, 43, 30, 0.3);
+}
+
+.names-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.names-list li {
+    font-family: 'Covered By Your Grace', cursive;
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+    transition: all 0.5s ease;
+}
+
+
+.names-list li.eliminated {
+    color: #e62b1e;
+    text-decoration: line-through;
+    text-shadow: 0 0 8px rgba(230, 43, 30, 0.8);
+}
+
+
+.audio-btn {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: rgba(10, 10, 10, 0.85);
+    border: 1px solid #333333;
+    color: #888888;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.audio-btn:hover {
+    color: #ffffff;
+    border-color: #e62b1e;
+    box-shadow: 0 0 12px rgba(230, 43, 30, 0.6);
+}
+
+
+.audio-btn.playing {
+    color: #e62b1e;
+    border-color: #e62b1e;
+    box-shadow: 0 0 15px rgba(230, 43, 30, 0.5);
+}
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+
+    background-image: url('Gemini_Generated_Image_ftdjkrftdjkrftdj.png');
+    background-size: contain;
+ 
+    background-position: center left 10%;
+
+    background-repeat: no-repeat;
+
+    
+    opacity: 0.15;
+    filter: brightness(0) blur(1px);
+  
+
+    
+    transition: opacity 0.8s ease, filter 0.8s ease;
+    z-index: -1;
+    pointer-events: none;
+   
+}
+
+/* Amplify Ryuk when the notebook is hovered */
+.notebook:hover~body::after,
+body:has(.notebook:hover)::after {
+    opacity: 0.25;
+    filter: brightness(0) blur(0.5px);
+  
+}
+
+
+body.elimination-active::after {
+    opacity: 0.4;
+    filter: brightness(0) contrast(1.2);
+    transition: opacity 1.5s ease;
+   
+}
